@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="לוח ציור אינטראקטיבי - הוסף, הזז ועצב צורות בקלות">
+    <meta name="keywords" content="ציור, SVG, אינטראקטיבי, עיצוב, גרפיקה">
+    <title>לוח ציור אינטראקטיבי</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <header>
+        <h1>לוח ציור אינטראקטיבי</h1>
+    </header>
+    <main class="app-container">
+        <!-- Sidebar - תפריט הצורות בצד שמאל -->
+        <aside class="sidebar" id="sidebar">
+            <h2>צורות זמינות</h2>
+            <div class="shapes-container" id="shapes-list">
+                <!-- כאן יתווספו הצורות באמצעות JavaScript -->
+            </div>
+        </aside>
+
+        <!-- אזור הציור המרכזי -->
+        <div class="canvas-container">
+            <div class="canvas-tools">
+                <button id="save-btn" class="btn btn-primary">שמירה</button>
+                <button id="load-btn" class="btn btn-secondary">טעינה</button>
+                <input type="text" id="drawing-name" placeholder="שם הציור">
+            </div>
+            <svg id="drawing-canvas" class="drawing-canvas" width="800" height="600">
+                <!-- כאן יתווספו הצורות SVG באמצעות JavaScript -->
+            </svg>
+        </div>
+
+        <!-- תיבת המאפיינים בצד ימין -->
+        <aside class="properties-panel" id="properties-panel">
+            <h2>מאפייני הצורה</h2>
+            <div class="properties-container" id="properties-container">
+                <p class="empty-message">בחר צורה כדי לראות את המאפיינים שלה</p>
+                <!-- כאן יתווספו המאפיינים באמצעות JavaScript -->
+            </div>
+        </aside>
+    </main>
+
+    <!-- אזור בחירת צבעים (בונוס) -->
+    <footer class="color-palette-container">
+        <div class="color-palette">
+            <h3>צבע מילוי</h3>
+            <div class="colors" id="fill-colors">
+                <div class="color-option" data-color="#FF5252" style="background-color: #FF5252;"></div>
+                <div class="color-option" data-color="#8BC34A" style="background-color: #8BC34A;"></div>
+                <div class="color-option" data-color="#03A9F4" style="background-color: #03A9F4;"></div>
+                <div class="color-option" data-color="#FFC107" style="background-color: #FFC107;"></div>
+                <div class="color-option" data-color="#9C27B0" style="background-color: #9C27B0;"></div>
+                <div class="color-option" data-color="#E91E63" style="background-color: #E91E63;"></div>
+                <div class="color-option" data-color="#00BCD4" style="background-color: #00BCD4;"></div>
+                <div class="color-option" data-color="#8D6E63" style="background-color: #8D6E63;"></div>
+            </div>
+        </div>
+        <div class="color-palette">
+            <h3>צבע מסגרת</h3>
+            <div class="colors" id="stroke-colors">
+                <div class="color-option" data-color="#000000" style="background-color: #000000;"></div>
+                <div class="color-option" data-color="#616161" style="background-color: #616161;"></div>
+                <div class="color-option" data-color="#607D8B" style="background-color: #607D8B;"></div>
+                <div class="color-option" data-color="#FF5722" style="background-color: #FF5722;"></div>
+                <div class="color-option" data-color="#4CAF50" style="background-color: #4CAF50;"></div>
+                <div class="color-option" data-color="#2196F3" style="background-color: #2196F3;"></div>
+                <div class="color-option" data-color="#673AB7" style="background-color: #673AB7;"></div>
+                <div class="color-option" data-color="#F44336" style="background-color: #F44336;"></div>
+            </div>
+        </div>
+    </footer>
+    
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

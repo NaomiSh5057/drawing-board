@@ -1,0 +1,92 @@
+// _sidebar.scss - עיצוב תפריט הצורות
+
+.sidebar {
+    width: $sidebar-width;
+    background-color: $white;
+    height: 100%;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+    padding: $spacer;
+    overflow-y: auto;
+    
+    h2 {
+      color: $primary-color;
+      font-size: 1.2rem;
+      margin-bottom: $spacer * 1.5;
+      padding-bottom: $spacer * 0.5;
+      border-bottom: 2px solid $gray-200;
+    }
+    
+    .shapes-container {
+      display: flex;
+      flex-direction: column;
+      gap: $spacer;
+    }
+    
+    .shape-item {
+      display: flex;
+      align-items: center;
+      padding: $spacer * 0.75;
+      border-radius: $border-radius;
+      background-color: $gray-100;
+      transition: $transition-base;
+      cursor: pointer;
+      
+      &:hover {
+        background-color: rgba($primary-color, 0.1);
+        transform: translateY(-2px);
+      }
+      
+      .shape-icon {
+        width: 40px;
+        height: 40px;
+        margin-left: $spacer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        
+        svg {
+          max-width: 100%;
+          max-height: 100%;
+        }
+      }
+      
+      .shape-name {
+        font-weight: 500;
+        color: $gray-700;
+      }
+    }
+  }
+  
+  // אנימציה בעת הוספת צורה חדשה
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .shape-item {
+    animation: fadeIn 0.3s ease forwards;
+  }
+  
+  // מצבים שונים לפריטי הצורה
+  .shape-item {
+    &.selected {
+      background-color: rgba($primary-color, 0.2);
+      border-right: 3px solid $primary-color;
+    }
+    
+    &.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      
+      &:hover {
+        transform: none;
+        background-color: $gray-100;
+      }
+    }
+  }

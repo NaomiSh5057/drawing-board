@@ -1,0 +1,217 @@
+// משתנים
+$primary-pastel: #B6E2D3;
+$secondary-pastel: #D1E8E2;
+$accent-pastel: #FAE8E0;
+$text-color: #2E4057;
+$border-radius: 8px;
+$input-height: 36px;
+$spacing-unit: 12px;
+$transition-speed: 0.3s;
+$form-max-width: 460px;
+$form-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+// מיקסינים
+@mixin flex-layout($direction: row, $justify: flex-start, $align: center) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+@mixin input-focus {
+  outline: none;
+  border-color: darken($primary-pastel, 15%);
+  box-shadow: 0 0 0 2px rgba(darken($primary-pastel, 15%), 0.3);
+}
+
+@mixin color-preview($size: 24px) {
+  width: $size;
+  height: $size;
+  border-radius: $size / 2;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: transform $transition-speed;
+  cursor: pointer;
+  
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+// סגנון הטופס
+.properties-form {
+  font-family: 'Rubik', 'Segoe UI', sans-serif;
+  background-color: white;
+  padding: $spacing-unit * 2;
+  border-radius: $border-radius * 1.5;
+  box-shadow: $form-shadow;
+  max-width: $form-max-width;
+  margin: 0 auto;
+  direction: rtl;
+  
+  // גריד לסידור השדות
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: $spacing-unit * 1.5;
+  
+  // אנימציה בטעינה
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  animation: fadeIn 0.5s ease-out;
+}
+
+// סגנון קבוצת שדות
+.form-group {
+  @include flex-layout(column, flex-start, flex-start);
+  position: relative;
+  margin-bottom: $spacing-unit;
+  
+  // אנימציה למעבר עכבר
+  transition: transform $transition-speed;
+  
+  &:hover {
+    transform: translateY(-2px);
+  }
+  
+  // סגנון התוויות
+  label {
+    color: $text-color;
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: $spacing-unit / 2;
+    transition: color $transition-speed;
+    
+    &:hover {
+      color: darken($text-color, 15%);
+    }
+  }
+  
+  // סגנון שדות הקלט
+  input[type="number"] {
+    width: 100%;
+    height: $input-height;
+    padding: 0 $spacing-unit;
+    border: 1px solid lighten($text-color, 50%);
+    border-radius: $border-radius;
+    background-color: $secondary-pastel;
+    color: $text-color;
+    font-size: 14px;
+    transition: all $transition-speed;
+    
+    &:focus {
+      @include input-focus;
+      background-color: lighten($secondary-pastel, 5%);
+    }
+    
+    // סגנון לחצני ההגדלה/הקטנה
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      opacity: 1;
+      height: 24px;
+    }
+  }
+}
+
+// סגנון למידע על צבעים
+.color-info {
+  @include flex-layout(column, flex-start, flex-start);
+  
+  // תצוגת שורה לתצוגת הצבע והערך
+  .color-preview-wrapper {
+    @include flex-layout(row, flex-start, center);
+    gap: $spacing-unit;
+    width: 100%;
+    margin-top: $spacing-unit / 2;
+  }
+  
+  // תצוגת צבע
+  .color-preview {
+    @include color-preview;
+    
+    // אפקט מיוחד למעבר עכבר
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3);
+      opacity: 0;
+      transition: opacity $transition-speed;
+    }
+    
+    &:hover::after {
+      opacity: 1;
+    }
+    
+    // סגנונות ספציפיים לסוגי צבעים
+    &[data-type="fill"] {
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+    }
+    
+    &[data-type="stroke"] {
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+    }
+  }
+  
+  // ערך הצבע
+  .color-value {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12px;
+    color: lighten($text-color, 20%);
+    padding: 2px 6px;
+    background-color: lighten($secondary-pastel, 5%);
+    border-radius: $border-radius / 2;
+    transition: background-color $transition-speed;
+    
+    &:hover {
+      background-color: $accent-pastel;
+    }
+  }
+}
+
+// מדיה קוורי לתמיכה במסכים קטנים
+@media (max-width: 768px) {
+  .properties-form {
+    grid-template-columns: 1fr;
+    padding: $spacing-unit;
+  }
+  
+  .form-group {
+    margin-bottom: $spacing-unit / 2;
+  }
+}
+
+// תמיכה בערכת נושא כהה
+@media (prefers-color-scheme: dark) {
+  .properties-form {
+    background-color: #2A3040;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    
+    .form-group {
+      label {
+        color: #E0E0E0;
+      }
+      
+      input[type="number"] {
+        background-color: #3A4055;
+        border-color: #505570;
+        color: #E0E0E0;
+        
+        &:focus {
+          border-color: $primary-pastel;
+          box-shadow: 0 0 0 2px rgba($primary-pastel, 0.3);
+        }
+      }
+    }
+    
+    .color-value {
+      background-color: #3A4055;
+      color: #E0E0E0;
+    }
+  }
+}

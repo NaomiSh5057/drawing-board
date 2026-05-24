@@ -1,0 +1,140 @@
+// _layout.scss - עיצוב המבנה הכללי
+
+// הגדרת מבנה ראשי
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  
+  header {
+    height: $header-height;
+    background-color: $white;
+    box-shadow: $box-shadow;
+    padding: 0 $spacer * 2;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+    
+    h1 {
+      color: $primary-color;
+      margin: 0;
+      font-weight: 600;
+      text-align: center;
+      width: 100%;
+    }
+  }
+  
+  .app-container {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - #{$header-height} - #{$footer-height});
+    position: relative;
+    overflow: hidden;
+  }
+  
+  // שיטת Grid לתצוגה רספונסיבית
+  @mixin grid-columns($columns) {
+    display: grid;
+    grid-template-columns: repeat($columns, 1fr);
+    gap: $spacer;
+  }
+  
+  .grid {
+    @include grid-columns(1);
+    
+    @media (min-width: map-get($breakpoints, md)) {
+      @include grid-columns(2);
+    }
+    
+    @media (min-width: map-get($breakpoints, lg)) {
+      @include grid-columns(3);
+    }
+  }
+  
+  // שימוש ב-Flexbox
+  .flex {
+    display: flex;
+    
+    &.flex-row { flex-direction: row; }
+    &.flex-column { flex-direction: column; }
+    &.flex-wrap { flex-wrap: wrap; }
+    
+    &.justify-center { justify-content: center; }
+    &.justify-end { justify-content: flex-end; }
+    &.justify-between { justify-content: space-between; }
+    &.justify-around { justify-content: space-around; }
+    
+    &.items-center { align-items: center; }
+    &.items-start { align-items: flex-start; }
+    &.items-end { align-items: flex-end; }
+    
+    &.content-center { align-content: center; }
+  }
+  
+  // קונטיינרים
+  .container {
+    width: 100%;
+    padding-right: $spacer;
+    padding-left: $spacer;
+    margin-right: auto;
+    margin-left: auto;
+    
+    @media (min-width: map-get($breakpoints, sm)) {
+      max-width: 540px;
+    }
+    
+    @media (min-width: map-get($breakpoints, md)) {
+      max-width: 720px;
+    }
+    
+    @media (min-width: map-get($breakpoints, lg)) {
+      max-width: 960px;
+    }
+    
+    @media (min-width: map-get($breakpoints, xl)) {
+      max-width: 1140px;
+    }
+  }
+  
+  // כרטיסים
+  .card {
+    background-color: $white;
+    border-radius: $border-radius;
+    box-shadow: $box-shadow;
+    padding: $spacer;
+    margin-bottom: $spacer;
+    transition: $transition-base;
+    
+    &:hover {
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    }
+    
+    .card-header {
+      padding-bottom: $spacer;
+      margin-bottom: $spacer;
+      border-bottom: 1px solid $gray-200;
+    }
+    
+    .card-body {
+      padding: $spacer 0;
+    }
+    
+    .card-footer {
+      padding-top: $spacer;
+      margin-top: $spacer;
+      border-top: 1px solid $gray-200;
+    }
+  }
+  
+  // פוטר
+  footer {
+    height: $footer-height;
+    background-color: $white;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: $spacer;
+  }

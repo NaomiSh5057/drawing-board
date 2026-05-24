@@ -1,0 +1,53 @@
+// עיצוב לוח צבעים
+
+.color-palette-container {
+    display: flex;
+    justify-content: space-around;
+    padding: $spacer;
+    background-color: $white;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    
+    .color-palette {
+      h3 {
+        font-size: 1rem;
+        color: $gray-700;
+        margin-bottom: $spacer * 0.5;
+        text-align: center;
+      }
+      
+      .colors {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+        
+        .color-option {
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          cursor: pointer;
+          border: 2px solid transparent;
+          transition: $transition-base;
+          
+          &:hover {
+            transform: scale(1.15);
+          }
+          
+          &.selected {
+            border-color: $gray-800;
+            box-shadow: 0 0 0 2px rgba($white, 0.8);
+          }
+        }
+      }
+    }
+  }
+  
+  @keyframes colorPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  
+  .color-option.recently-selected {
+    animation: colorPulse 0.3s ease;
+  }

@@ -1,0 +1,65 @@
+// _variables.scss - קובץ משתנים גלובלי
+
+// צבעי פסטל
+$primary-color: #a9d7e9; // כחול פסטלי
+$secondary-color: #ffdfd3; // אפרסק בהיר
+$accent-color: #dcb5ff; // סגול פסטלי
+$success-color: #c7efcf; // ירוק פסטלי
+$warning-color: #ffe2a8; // צהוב פסטלי
+$error-color: #ffb8b8; // אדום פסטלי
+
+// גוונים אפורים
+$white: #ffffff;
+$gray-100: #f8f9fa;
+$gray-200: #e9ecef;
+$gray-300: #dee2e6;
+$gray-400: #ced4da;
+$gray-500: #adb5bd;
+$gray-600: #6c757d;
+$gray-700: #495057;
+$gray-800: #343a40;
+$gray-900: #212529;
+$black: #000000;
+
+// צבעים
+$white: #ffffff;
+$gray-700: #495057;
+
+// משתני מבנה
+$header-height: 60px;
+$sidebar-width: 220px;
+$properties-width: 280px;
+$footer-height: 100px;
+$border-radius: 8px;
+$box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+// טיפוגרפיה
+$font-family-base: 'Heebo', 'Segoe UI', Roboto, sans-serif;
+$font-size-base: 1rem;
+$font-size-lg: 1.25rem;
+$font-size-sm: 0.875rem;
+$line-height-base: 1.5;
+
+// מרווחים
+$spacer: 1rem;
+$spacers: (
+  0: 0,
+  1: $spacer * 0.25,
+  2: $spacer * 0.5,
+  3: $spacer,
+  4: $spacer * 1.5,
+  5: $spacer * 3
+);
+
+// שינויי מסך (Breakpoints)
+$breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px
+);
+
+// אנימציות
+$transition-base: all 0.3s ease;
+$transition-fast: all 0.15s ease;

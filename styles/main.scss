@@ -1,0 +1,18 @@
+// main.scss - קובץ ראשי המייבא את כל הקבצים
+
+// ייבוא משתנים וקבצי בסיס
+@import 'variables';
+@import 'reset';
+@import 'typography';
+
+// ייבוא קבצי מבנה ועיצוב
+@import 'color';
+@import 'layout';
+@import 'sidebar';
+@import 'canvas';
+@import 'properties';
+
+
+// ייבוא אנימציות ואפקטים נוספים
+@import 'animations';
+
